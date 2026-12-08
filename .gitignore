@@ -24,6 +24,7 @@ cloudflared.exe
 Thumbs.db
 .DS_Store
 
-# Logs and Backups
+# Logs, Runtime Data, and Backups
 *.log
 *.bak
+tunnel_url.txt

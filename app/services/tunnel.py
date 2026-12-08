@@ -65,7 +65,12 @@ def start_tunnel():
                 match = re.search(r'(https://[a-zA-Z0-9-]+\.trycloudflare\.com)', line)
                 if match:
                     public_url = match.group(1)
-                    print(f"[CLOUDFLARE] Tunnel LIVE: {public_url}")
+                    print(f"[CLOUDFLARE] Tunnel LIVE: {public_url}", flush=True)
+                    try:
+                        with open(os.path.join(config.BASE_DIR, 'tunnel_url.txt'), 'w', encoding='utf-8') as f:
+                            f.write(public_url + '\n')
+                    except Exception:
+                        pass
                     send_telegram_message(f"🚀 PC CONTROLLER STARTED\n🌐 Cloudflare Tunnel\nLink: {public_url}")
                     return public_url
             time.sleep(1)
